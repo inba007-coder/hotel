@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant Loyalty Billing System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section id="landing-page" class="landing-page">
+    <div class="landing-card">
+      <p class="welcome-tag">Welcome to</p>
+      <h1 id="welcome-hotel-name">Restaurant Loyalty Billing System</h1>
+      <p class="welcome-sub">Fast billing, smart rewards, happy customers.</p>
+      <button id="enter-app-btn" class="primary-btn">Enter Website</button>
+    </div>
+  </section>
+
+  <div id="app-shell" class="container hidden">
+    <section class="welcome-hero">
+      <p class="welcome-tag">Welcome to</p>
+      <h2 id="welcome-hotel-name-app">Restaurant Loyalty Billing System</h2>
+      <p class="welcome-sub">Fast billing, smart rewards, happy customers.</p>
+    </section>
+
+    <header class="app-header">
+      <h1>Restaurant Loyalty Billing System</h1>
+      <p>Simple billing and rewards tracking for your restaurant</p>
+    </header>
+
+    <section class="customer-front card">
+      <h2>Customer Login</h2>
+      <form id="customer-login-form" novalidate>
+        <label for="customer-phone">Phone Number</label>
+        <input type="tel" id="customer-phone" placeholder="Enter your 10-digit phone number" maxlength="10" />
+        <button type="submit" class="primary-btn">View Dashboard</button>
+      </form>
+      <p id="customer-message" class="message"></p>
+    </section>
+
+    <div id="customer-dashboard" class="dashboard hidden">
+      <div class="grid">
+        <div class="card">
+          <h3>Dashboard</h3>
+          <div class="stat-list">
+            <p><span>Total Points:</span> <strong id="cust-points">0</strong></p>
+            <p><span>Total Credits:</span> <strong id="cust-credits">0</strong></p>
+            <p><span>Total Visits:</span> <strong id="cust-visits">0</strong></p>
+            <p><span>Total Spent:</span> <strong id="cust-spent">₹0.00</strong></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Rewards</h3>
+          <p id="cust-reward-status" class="reward-text">No rewards yet.</p>
+          <div class="progress-wrap">
+            <div id="reward-progress-bar" class="progress-bar"></div>
+          </div>
+          <p id="cust-progress-text" class="progress-text"></p>
+              <ul id="customer-offers-progress" class="history-list"></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Order History</h3>
+        <ul id="order-history" class="history-list"></ul>
+      </div>
+
+      <div class="card">
+        <h3>Current Offers</h3>
+        <div id="customer-rules-view" class="menu-structure-view"></div>
+      </div>
+    </div>
+
+    <div class="tabs tabs-2">
+      <button class="tab-btn" data-tab="owner-panel" data-owner-only="true">Owner Panel</button>
+      <button class="tab-btn" data-tab="owner-settings-panel" data-owner-only="true">Owner Settings</button>
+    </div>
+
+    <main>
+      <section id="owner-panel" class="tab-content">
+        <div class="card billing-card">
+          <h2>Menu-Based Billing</h2>
+          <form id="owner-form" novalidate>
+            <label for="menu-item-select">Select Menu Item</label>
+            <select id="menu-item-select">
+              <option value="">Select item</option>
+            </select>
+
+            <label for="menu-item-qty">Quantity</label>
+            <input type="number" id="menu-item-qty" placeholder="Enter quantity" min="1" step="1" value="1" />
+
+            <button type="button" id="add-item-btn" class="primary-btn">Add Item</button>
+
+            <div class="bill-table-wrap">
+              <table class="bill-table">
+                <thead>
+                  <tr>
+                    <th>Item Name</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="bill-items-body"></tbody>
+              </table>
+            </div>
+
+            <p id="bill-total" class="total-highlight">Total Amount: ₹0.00</p>
+
+            <label for="owner-phone">Customer Phone Number</label>
+            <input type="tel" id="owner-phone" placeholder="Enter 10-digit phone number" maxlength="10" />
+
+            <button type="submit" id="add-visit-btn" class="primary-btn">Confirm &amp; Save Bill</button>
+          </form>
+          <p id="owner-message" class="message"></p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Customer Snapshot</h3>
+            <div class="stat-list">
+              <p><span>Total Visits:</span> <strong id="owner-visits">0</strong></p>
+              <p><span>Total Spent:</span> <strong id="owner-spent">₹0.00</strong></p>
+              <p><span>Total Points:</span> <strong id="owner-points">0</strong></p>
+              <p><span>Total Credits:</span> <strong id="owner-credits">0</strong></p>
+            </div>
+            <p id="owner-reward" class="reward-text">No customer selected yet.</p>
+          </div>
+
+          <div class="card">
+            <h3>Today's Summary</h3>
+            <div class="stat-list">
+              <p><span>Today's Revenue:</span> <strong id="today-revenue">₹0.00</strong></p>
+              <p><span>Bills Today:</span> <strong id="today-bills">0</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Customer History (Owner View)</h3>
+          <ul id="owner-history" class="history-list"></ul>
+        </div>
+      </section>
+
+      <section id="owner-settings-panel" class="tab-content">
+        <div class="card">
+          <h2>Owner Reward Settings</h2>
+          <p class="subtext">Set discounts and credits once. Billing will automatically follow these rules.</p>
+          <form id="settings-form" novalidate>
+            <details class="settings-accordion">
+              <summary class="settings-title-box">CREDITS FOR AMOUNT</summary>
+              <div class="settings-content">
+                <div id="fixed-credit-settings" class="settings-grid"></div>
+              </div>
+            </details>
+
+            <details class="settings-accordion">
+              <summary class="settings-title-box">HOTEL INFO</summary>
+              <div class="settings-content">
+                <label for="hotel-name-input">Hotel Name</label>
+                <input type="text" id="hotel-name-input" placeholder="Enter hotel name" maxlength="60" />
+              </div>
+            </details>
+
+            <details class="settings-accordion">
+              <summary class="settings-title-box">DISCOUNT MANAGEMENT</summary>
+              <div class="settings-content">
+                <div id="discount-settings" class="settings-grid"></div>
+              </div>
+            </details>
+
+            <details class="settings-accordion">
+              <summary class="settings-title-box">VISITING CREDITS MANAGEMENT</summary>
+              <div class="settings-content">
+                <div class="settings-grid">
+                  <div>
+                    <label for="credit-three-days">Continuous 3 days credit</label>
+                    <input type="number" id="credit-three-days" min="0" step="1" />
+                  </div>
+                  <div>
+                    <label for="credit-week">Continuous 7 days credit</label>
+                    <input type="number" id="credit-week" min="0" step="1" />
+                  </div>
+                  <div>
+                    <label for="credit-tenth-day">10th day of month credit</label>
+                    <input type="number" id="credit-tenth-day" min="0" step="1" />
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="settings-accordion">
+              <summary class="settings-title-box">MENU MANAGEMENT</summary>
+              <div class="settings-content">
+                <div class="menu-category-buttons">
+                  <button type="button" id="menu-veg-btn" class="primary-btn">Veg</button>
+                  <button type="button" id="menu-nonveg-btn" class="secondary-btn">Non-Veg</button>
+                </div>
+
+                <div class="settings-grid">
+                  <div>
+                    <label for="menu-section-name-input">Enter Section Name</label>
+                    <input type="text" id="menu-section-name-input" placeholder="Example: Meals" maxlength="40" />
+                  </div>
+                </div>
+                <button type="button" id="add-menu-section-btn" class="primary-btn">Add Section</button>
+
+                <div class="settings-grid">
+                  <div>
+                    <label>Selected Section</label>
+                    <p id="selected-menu-section" class="selected-section-text">None selected</p>
+                  </div>
+                  <div>
+                    <label for="menu-item-name-input">Item Name</label>
+                    <input type="text" id="menu-item-name-input" placeholder="Example: Full Meals" maxlength="60" />
+                  </div>
+                  <div>
+                    <label for="menu-item-price-input">Price (₹)</label>
+                    <input type="number" id="menu-item-price-input" placeholder="Example: 120" min="1" step="0.01" />
+                  </div>
+                </div>
+                <button type="button" id="add-menu-item-simple-btn" class="primary-btn">Add Item</button>
+                <p id="menu-editor-message" class="message"></p>
+                <div id="menu-structure-view" class="menu-structure-view"></div>
+              </div>
+            </details>
+
+            <details class="settings-accordion">
+              <summary class="settings-title-box">FOOD FOR VISITING</summary>
+              <div class="settings-content">
+                <div class="settings-grid">
+                  <div>
+                    <label for="food-first-visit">1st time visiting hotel = Complimentary</label>
+                    <input type="text" id="food-first-visit" placeholder="Example: Welcome Drink" maxlength="60" />
+                  </div>
+                  <div>
+                    <label for="food-third-week">3rd time in week = Complimentary</label>
+                    <input type="text" id="food-third-week" placeholder="Example: Dessert" maxlength="60" />
+                  </div>
+                  <div>
+                    <label for="food-tenth-month">10th time in month = Complimentary</label>
+                    <input type="text" id="food-tenth-month" placeholder="Example: Soup" maxlength="60" />
+                  </div>
+                  <div>
+                    <label for="food-twentieth-five-months">20th time in five months = Complimentary</label>
+                    <input type="text" id="food-twentieth-five-months" placeholder="Example: Full Meal" maxlength="60" />
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="settings-accordion">
+              <summary class="settings-title-box">WEEKLY SPENT CREDITS MANAGEMENT</summary>
+              <div class="settings-content">
+                <div id="weekly-threshold-settings" class="settings-grid"></div>
+              </div>
+            </details>
+
+            <div class="action-row">
+              <button type="submit" class="primary-btn">Save Settings</button>
+              <button type="button" id="reset-settings-btn" class="secondary-btn">Reset Settings</button>
+              <button type="button" id="clear-data-btn" class="danger-btn">Clear All Data</button>
+            </div>
+          </form>
+          <p id="settings-message" class="message"></p>
+        </div>
+
+        <div class="card">
+          <h2>Change Owner Password</h2>
+          <form id="owner-password-form" novalidate>
+            <label for="current-owner-password">Current Password</label>
+            <input type="password" id="current-owner-password" placeholder="Enter current password" />
+
+            <label for="new-owner-password">New Password</label>
+            <input type="password" id="new-owner-password" placeholder="Enter new password" />
+
+            <label for="confirm-owner-password">Confirm New Password</label>
+            <input type="password" id="confirm-owner-password" placeholder="Confirm new password" />
+
+            <button type="submit" class="primary-btn">Update Owner Password</button>
+          </form>
+          <p id="owner-password-message" class="message"></p>
+        </div>
+      </section>
+    </main>
+
+    <div class="card" id="owner-auth-card">
+      <h2>Owner Login</h2>
+      <form id="owner-login-form" novalidate>
+        <label for="owner-password">Owner Password</label>
+        <input type="password" id="owner-password" placeholder="Enter owner password" />
+        <button type="submit" class="primary-btn">Login to Owner Panel</button>
+      </form>
+      <p id="owner-auth-message" class="message"></p>
+      <button type="button" id="owner-logout-btn" class="secondary-btn hidden">Logout Owner</button>
+    </div>
+  </div>
+
+  <div id="celebration-popup" class="popup hidden" role="alert" aria-live="polite">
+    🎉 Congrats! You unlocked a reward!
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
